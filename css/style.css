@@ -1,11 +1,12 @@
 /* =========================================================
-   Remedium+ — сайт-візитка
+   Re Medium+ — сайт-візитка
    Основні кольори взяті з логотипу. Змінюйте їх тут:
    ========================================================= */
 :root {
   --green-dark: #0b6b2c;   /* темно-зелений (хрест, текст лого) */
   --green: #1f8a2e;        /* основний зелений */
   --green-light: #4caf3a;  /* листочки */
+  --teal: #1a9c9b;         /* бірюзова дуга й листочки */
   --green-pale: #eef6ea;   /* світлий фон секцій */
   --red: #e1262c;          /* сердечко — акцент */
   --wood: #c99b74;         /* тон дерев'яної текстури */
@@ -43,7 +44,7 @@ p { margin: 0 0 1em; }
   text-transform: uppercase; color: var(--green);
   margin-bottom: .8em;
 }
-.eyebrow::before { content: ""; width: 28px; height: 3px; border-radius: 2px; background: var(--green-light); }
+.eyebrow::before { content: ""; width: 28px; height: 3px; border-radius: 2px; background: var(--teal); }
 
 /* ---------- Кнопки ---------- */
 .btn {
@@ -90,7 +91,7 @@ p { margin: 0 0 1em; }
 }
 .brand__text { display: flex; flex-direction: column; line-height: 1.05; }
 .brand__name { font-weight: 800; font-size: 1.35rem; color: var(--green-dark); letter-spacing: -.01em; }
-.brand__name .plus { color: var(--green-light); }
+.brand__name .plus { color: var(--green); }
 .brand__sub { font-size: .66rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--green); }
 .nav { display: flex; gap: 26px; }
 .nav a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: .95rem; }
@@ -131,7 +132,7 @@ p { margin: 0 0 1em; }
   padding: 28px 24px;
   box-shadow: var(--shadow);
   transition: transform .2s, border-color .2s;
-  border-top: 4px solid var(--green-light);
+  border-top: 4px solid var(--teal);
 }
 .card:hover { transform: translateY(-4px); border-color: var(--green-light); }
 .card p { color: var(--muted); margin: 0; font-size: .95rem; }
@@ -146,10 +147,17 @@ p { margin: 0 0 1em; }
 /* Про нас */
 .about { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: center; }
 .about__photo {
-  background: var(--white); border-radius: 28px; box-shadow: var(--shadow);
-  padding: 28px; display: grid; place-items: center;
+  position: relative; margin: 0;
+  border-radius: 28px; overflow: hidden; box-shadow: var(--shadow);
+  background: var(--white);
 }
-.about__photo img { width: 100%; max-width: 380px; }
+.about__photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.about__photo figcaption {
+  position: absolute; left: 16px; right: 16px; bottom: 16px;
+  background: rgba(255,255,255,.92); border-radius: 14px;
+  padding: 10px 16px; font-weight: 600; font-size: .9rem; color: var(--green-dark);
+  border-left: 4px solid var(--green);
+}
 .checks { list-style: none; padding: 0; margin: 0 0 28px; }
 .checks li { position: relative; padding-left: 34px; margin-bottom: 10px; font-weight: 500; }
 .checks li::before {
@@ -230,7 +238,6 @@ body.pop-open { overflow: hidden; }
   .hero__inner, .about { grid-template-columns: 1fr; }
   .hero__logo { max-width: 300px; order: -1; }
   .hero::after { background: rgba(255,255,255,.86); }
-  .about__photo img { max-width: 260px; }
 }
 @media (max-width: 640px) {
   .nav { display: none; }
