@@ -147,14 +147,15 @@
     i.animate([{ transform: "translate(-50%,-50%) scale(0)", opacity: .35 }, { transform: "translate(-50%,-50%) scale(1)", opacity: 0 }], { duration: 650, easing: "ease-out" }).onfinish = function () { i.remove(); };
   });
 
-  // Сердечка й листочки розлітаються
-  var HEART = '<svg viewBox="0 0 24 22" fill="#ea1a12"><path d="M12 21C5 15.500 1 11.500 1 7a5.800 5.800 0 0 1 11-2.600A5.800 5.800 0 0 1 23 7c0 4.500-4 8.500-11 14z"/></svg>';
-  var LEAF = '<svg viewBox="0 0 100 74"><path d="M0 2c45-4 92 14 98 58C52 82 12 52 0 2zm40 28c22 6 38 18 52 32C80 44 62 32 40 30z"/></svg>';
+  // Сердечка й молекули розлітаються
+  var HEART = '<svg viewBox="0 0 105 98" fill="#e8231a"><path d="M52.5 19C47 7 37 0 26 0 11 0 0 12 0 28c0 29 30 51 52.5 70C75 79 105 57 105 28 105 12 94 0 79 0 68 0 58 7 52.5 19z"/></svg>';
+  // Молекула з логотипу
+  var ATOM = '<svg viewBox="0 0 322 284" fill="#0aa0a4"><path fill="none" stroke="#0aa0a4" stroke-width="13" d="M86 24l95 103L290 32M19 127h162l121 59M181 127l10 132"/><circle cx="181" cy="127" r="32"/><circle cx="86" cy="24" r="24"/><circle cx="191" cy="259" r="24"/><circle cx="290" cy="32" r="19"/><circle cx="19" cy="127" r="19"/><circle cx="302" cy="186" r="19"/></svg>';
   function burst(x, y) {
     for (var n = 0; n < 16; n++) (function (n) {
       var s = document.createElement("span");
       s.className = "spark";
-      s.innerHTML = n % 3 ? HEART : LEAF.replace("<svg", '<svg fill="#02a0a4"');
+      s.innerHTML = n % 3 ? HEART : ATOM;
       s.style.left = x + "px"; s.style.top = y + "px";
       document.body.appendChild(s);
       var a = n / 16 * Math.PI * 2 + Math.random() * .4, d = 90 + Math.random() * 130;
@@ -229,14 +230,14 @@
   });
   var lit = $$(".lit", litEl);
 
-  // Листочки з логотипу
-  var leaves = [[6, 16, 54, .5, -20], [46, 84, 40, .9, 30], [92, 20, 46, .35, 70], [94, 88, 58, .75, -50], [33, 17, 30, 1.1, 140]].map(function (d) {
+  // Молекули з логотипу на фоні
+  var atoms = [[6, 16, 54, .5, -20], [46, 84, 40, .9, 30], [92, 20, 46, .35, 70], [94, 88, 58, .75, -50], [33, 17, 30, 1.1, 140]].map(function (d) {
     var t = document.createElement("div");
-    t.innerHTML = LEAF;
+    t.innerHTML = ATOM;
     var l = t.firstChild;
-    l.setAttribute("class", "leaf");
+    l.setAttribute("class", "atom");
     l.style.cssText = "left:" + d[0] + "%;top:" + d[1] + "%;width:" + d[2] + "px";
-    $(".hero__leaves").appendChild(l);
+    $(".hero__atoms").appendChild(l);
     return { el: l, speed: d[3], rot: d[4] };
   });
 
@@ -267,7 +268,7 @@
      Розміри вимірюються лише коли сторінка змінюється, а під час прокрутки
      код тільки рухає готові шари (transform та opacity). */
   var hero = $(".hero"), reception = $(".reception"), note = $(".reception__note"), cta = $(".cta");
-  var ring = $(".ring"), panel = $(".cta__panel"), plus = $(".cta__plus");
+  var progress = $(".progress"), panel = $(".cta__panel"), plus = $(".cta__plus");
   var links = $$(".nav a").map(function (a) { return { a: a, sec: $(a.getAttribute("href")) }; });
   var vh, page, box = {}, litOn = 0;
   var win = $(".window"), lean = { x: 0, y: 0 }, leanTo = { x: 0, y: 0 };
@@ -292,9 +293,9 @@
   function frame(t) {
     var dt = last ? Math.min(50, t - last) : 16, y = scrollY, busy = false;
     last = t;
-    ring.style.strokeDashoffset = 1 - clamp(y / page);
+    progress.style.transform = "scaleX(" + clamp(y / page) + ")";
 
-    if (y < vh * 1.2) leaves.forEach(function (l) {
+    if (y < vh * 1.2) atoms.forEach(function (l) {
       l.el.style.transform = "translate3d(0," + -y * l.speed + "px,0) rotate(" + (l.rot + y * .12 * l.speed) + "deg)";
     });
 
