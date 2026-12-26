@@ -2,156 +2,186 @@
 <html lang="uk">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Re Medium+ — медичний центр</title>
   <meta name="description" content="Re Medium+ — медичний центр для всієї родини.">
-  <link rel="icon" href="img/logo.webp">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:title" content="Re Medium+ — медичний центр">
+  <meta property="og:description" content="Медичний центр для всієї родини. Приймаємо дорослих і дітей.">
+  <meta property="og:url" content="https://6742-ops.github.io/remedium-site/">
+  <meta property="og:image" content="https://6742-ops.github.io/remedium-site/img/reception.webp">
+  <script src="js/boot.js?v=2"></script>
+  <link rel="icon" href="img/icon.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
 
-  <!-- ===== Шапка ===== -->
   <header class="header">
-    <div class="container header__inner">
+    <div class="wrap header__in">
       <a href="#top" class="brand" aria-label="Re Medium+ — на початок">
-        <span class="brand__mark" aria-hidden="true"></span>
-        <span class="brand__text">
-          <span class="brand__name">Re Medium<span class="plus">+</span></span>
-          <span class="brand__sub">медичний центр</span>
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="30"/><circle class="ring" cx="32" cy="32" r="30" pathLength="1"/></svg>
         </span>
+        <span class="brand__name">Re Medium+</span>
       </a>
       <nav class="nav" aria-label="Головне меню">
         <a href="#services">Послуги</a>
         <a href="#about">Про нас</a>
         <a href="#contacts">Контакти</a>
       </nav>
-      <a class="btn btn--small" href="tel:+380000000000" data-phone-copy>+38 (000) 000-00-00</a>
+      <a class="btn btn--small header__phone" href="tel:+380000000000" data-phone-copy data-phone-popup>+38 (000) 000-00-00</a>
+      <a class="btn btn--small header__call" href="tel:+380000000000" data-tel data-phone-popup>Записатися</a>
     </div>
   </header>
 
   <main id="top">
 
-    <!-- ===== Головний екран (дерев'яна текстура) ===== -->
-    <section class="hero wood">
-      <div class="container hero__inner">
+    <!-- Головний екран: логотип складається на очах -->
+    <section class="hero">
+      <div class="hero__leaves" aria-hidden="true"></div>
+      <div class="wrap hero__in">
         <div class="hero__text">
-          <p class="eyebrow" data-edit="hero-eyebrow">Медичний центр для всієї родини</p>
-          <h1 data-edit="hero-title">Турбота про здоров'я — від найменших до найстарших</h1>
+          <h1 data-edit="hero-title" data-split>Турбота про здоров'я — від найменших до найстарших</h1>
           <p class="lead" data-edit="hero-lead">Досвідчені лікарі, сучасна діагностика та уважне ставлення до кожного пацієнта. Приймаємо дорослих і дітей.</p>
           <div class="hero__actions">
             <a class="btn" href="tel:+380000000000" data-edit="hero-btn" data-tel data-phone-popup>Записатися на прийом</a>
-            <a class="btn btn--ghost" href="#services">Наші послуги</a>
+            <a class="btn btn--line" href="#services">Наші послуги</a>
           </div>
         </div>
-        <div class="hero__logo">
-          <img src="img/logo.webp" alt="Логотип Re Medium+ медичний центр" width="1254" height="1254">
+        <div class="logo">
+          <div class="logo__tilt">
+            <div class="logo__emblem" role="img" aria-label="Логотип Re Medium+ медичний центр"></div>
+            <div class="logo__word"></div>
+            <button type="button" class="logo__heart" aria-label="Натисніть на серце">
+              <i></i><i></i>
+              <svg viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 15.500 1 11.500 1 7a5.800 5.800 0 0 1 11-2.600A5.800 5.800 0 0 1 23 7c0 4.500-4 8.500-11 14z"/></svg>
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== Послуги ===== -->
-    <section class="section" id="services">
-      <div class="container">
-        <div class="section__head">
-          <p class="eyebrow">Що ми пропонуємо</p>
-          <h2 data-edit="services-title">Наші послуги</h2>
+    <!-- Рецепція: фото й підпис поруч -->
+    <section class="reception" id="reception">
+      <div class="reception__pin">
+        <div class="window"><div class="stage">
+          <img src="img/reception.webp" alt="Рецепція медичного центру Re Medium+" width="1280" height="960" decoding="async">
+          <div class="stage__dark" aria-hidden="true"></div>
+          <button type="button" class="lamp" aria-label="Лампа 1" aria-pressed="true"></button>
+          <button type="button" class="lamp" aria-label="Лампа 2" aria-pressed="true"></button>
+          <button type="button" class="lamp" aria-label="Лампа 3" aria-pressed="true"></button>
+          <button type="button" class="lamp" aria-label="Лампа 4" aria-pressed="true"></button>
+        </div></div>
+        <div class="reception__note">
+          <h2 data-edit="photo-caption">Наша рецепція — вас зустрінуть і все підкажуть</h2>
+          <p class="reception__hint">Натисніть на лампу, щоб вимкнути або ввімкнути світло</p>
         </div>
-        <div class="cards">
-          <article class="card">
-            <div class="card__icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.3-9A5.3 5.3 0 0 1 12 6a5.3 5.3 0 0 1 9.3 6c-2.3 4.5-9.3 9-9.3 9z"/></svg></div>
-            <h3 data-edit="s1-title">Сімейний лікар</h3>
-            <p data-edit="s1-text">Консультації, огляди, профілактика та ведення пацієнтів будь-якого віку.</p>
+      </div>
+    </section>
+
+    <!-- Послуги: панелі відкриваються натисканням -->
+    <section class="services" id="services">
+      <div class="wrap">
+        <h2 data-edit="services-title" data-split>Наші послуги</h2>
+        <div class="panels">
+          <article class="panel is-open">
+            <svg class="panel__icon" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M24 41C12 32 6 25 6 17a9.500 9.500 0 0 1 18-4.300A9.500 9.500 0 0 1 42 17c0 8-6 15-18 24z"/></svg>
+            <h3 id="p1" data-edit="s1-title">Сімейний лікар</h3>
+            <div class="panel__more"><div>
+              <p data-edit="s1-text">Консультації, огляди, профілактика та ведення пацієнтів будь-якого віку.</p>
+              <a class="btn btn--white" href="tel:+380000000000" data-tel data-phone-popup data-service="p1">Записатися</a>
+            </div></div>
+            <button type="button" class="panel__hit" aria-labelledby="p1" aria-expanded="true"></button>
           </article>
-          <article class="card">
-            <div class="card__icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.2"/><path d="M5 21c.6-4 3.4-6.5 7-6.5s6.4 2.5 7 6.5"/></svg></div>
-            <h3 data-edit="s2-title">Педіатрія</h3>
-            <p data-edit="s2-text">Спостереження за розвитком дитини, щеплення, довідки для садочка та школи.</p>
+          <article class="panel">
+            <svg class="panel__icon" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M24 20a7 7 0 1 0-.01 0M8 20c5 5 9 7 10 11l-4 11M40 20c-5 5-9 7-10 11l4 11"/></svg>
+            <h3 id="p2" data-edit="s2-title">Педіатрія</h3>
+            <div class="panel__more"><div>
+              <p data-edit="s2-text">Спостереження за розвитком дитини, щеплення, довідки для садочка та школи.</p>
+              <a class="btn btn--white" href="tel:+380000000000" data-tel data-phone-popup data-service="p2">Записатися</a>
+            </div></div>
+            <button type="button" class="panel__hit" aria-labelledby="p2" aria-expanded="false"></button>
           </article>
-          <article class="card">
-            <div class="card__icon"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></div>
-            <h3 data-edit="s3-title">Діагностика</h3>
-            <p data-edit="s3-text">УЗД, ЕКГ, лабораторні аналізи — швидко та в одному місці.</p>
+          <article class="panel">
+            <svg class="panel__icon" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M3 26h10l5-14 10 26 6-18 3 6h8"/></svg>
+            <h3 id="p3" data-edit="s3-title">Діагностика</h3>
+            <div class="panel__more"><div>
+              <p data-edit="s3-text">УЗД, ЕКГ, лабораторні аналізи — швидко та в одному місці.</p>
+              <a class="btn btn--white" href="tel:+380000000000" data-tel data-phone-popup data-service="p3">Записатися</a>
+            </div></div>
+            <button type="button" class="panel__hit" aria-labelledby="p3" aria-expanded="false"></button>
           </article>
-          <article class="card">
-            <div class="card__icon"><svg viewBox="0 0 24 24"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg></div>
-            <h3 data-edit="s4-title">Вузькі спеціалісти</h3>
-            <p data-edit="s4-text">Кардіолог, ендокринолог, невролог, гінеколог та інші лікарі.</p>
+          <article class="panel">
+            <svg class="panel__icon" viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M18 6h12v12h12v12H30v12H18V30H6V18h12z"/></svg>
+            <h3 id="p4" data-edit="s4-title">Вузькі спеціалісти</h3>
+            <div class="panel__more"><div>
+              <p data-edit="s4-text">Кардіолог, ендокринолог, невролог, гінеколог та інші лікарі.</p>
+              <a class="btn btn--white" href="tel:+380000000000" data-tel data-phone-popup data-service="p4">Записатися</a>
+            </div></div>
+            <button type="button" class="panel__hit" aria-labelledby="p4" aria-expanded="false"></button>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ===== Про нас ===== -->
-    <section class="section section--tint" id="about">
-      <div class="container about">
-        <figure class="about__photo">
-          <img src="img/reception.webp" alt="Рецепція медичного центру Re Medium+" width="1280" height="960" loading="lazy">
-          <figcaption data-edit="photo-caption">Наша рецепція — вас зустрінуть і все підкажуть</figcaption>
-        </figure>
-        <div class="about__text">
-          <p class="eyebrow">Про нас</p>
-          <h2 data-edit="about-title">Re Medium+ — це лікування з теплом і увагою</h2>
-          <p data-edit="about-p1">Ми створили затишний медичний центр, куди не страшно прийти ні дорослим, ні дітям. Наша мета — не лише вилікувати, а й допомогти зберегти здоров'я надовго.</p>
+    <!-- Про нас: слова засвічуються при прокрутці -->
+    <section class="about" id="about">
+      <div class="wrap">
+        <h2 data-edit="about-title">Re Medium+ — це лікування з теплом і увагою</h2>
+        <p class="about__big" data-edit="about-p1" data-lit>Ми створили затишний медичний центр, куди не страшно прийти ні дорослим, ні дітям. Наша мета — не лише вилікувати, а й допомогти зберегти здоров'я надовго.</p>
+        <div class="about__row">
           <ul class="checks">
-            <li data-edit="about-li1">Прийом без черг за попереднім записом</li>
-            <li data-edit="about-li2">Сучасне обладнання та перевірені методики</li>
-            <li data-edit="about-li3">Зрозумілі пояснення та план лікування</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 13l5 5L20 6"/></svg><span data-edit="about-li1">Прийом без черг за попереднім записом</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 13l5 5L20 6"/></svg><span data-edit="about-li2">Сучасне обладнання та перевірені методики</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 13l5 5L20 6"/></svg><span data-edit="about-li3">Зрозумілі пояснення та план лікування</span></li>
           </ul>
-          <div class="stats">
-            <div><strong data-edit="stat1-num">15</strong><span data-edit="stat1-text">лікарів</span></div>
-            <div><strong data-edit="stat3-num">7/7</strong><span data-edit="stat3-text">днів на тиждень</span></div>
-          </div>
+          <dl class="stats">
+            <div><dt data-edit="stat1-text">лікарів</dt><dd data-edit="stat1-num" data-count>15</dd></div>
+            <div><dt data-edit="stat3-text">днів на тиждень</dt><dd data-edit="stat3-num" data-count>7/7</dd></div>
+          </dl>
         </div>
       </div>
     </section>
 
-    <!-- ===== Контакти ===== -->
-    <section class="section" id="contacts">
-      <div class="container">
-        <div class="section__head">
-          <p class="eyebrow">Ми завжди поруч</p>
-          <h2 data-edit="contacts-title">Контакти</h2>
-        </div>
-        <div class="contacts">
-          <div class="contact">
-            <span class="contact__label">Адреса</span>
-            <p data-edit="address">м. Місто, вул. Центральна, 1</p>
-          </div>
-          <div class="contact">
-            <span class="contact__label">Телефон</span>
-            <p><a href="tel:+380000000000" data-edit="phone" data-tel>+38 (000) 000-00-00</a></p>
-          </div>
-          <div class="contact">
-            <span class="contact__label">Email</span>
-            <p><a href="mailto:info@example.com" data-edit="email" data-mail>info@example.com</a></p>
-          </div>
-          <div class="contact">
-            <span class="contact__label">Графік роботи</span>
-            <p data-edit="hours">Пн–Пт: 08:00 – 20:00<br>Сб–Нд: 09:00 – 15:00</p>
-          </div>
-        </div>
-        <div class="cta wood">
-          <div class="cta__inner">
-            <h3 data-edit="cta-title">Запишіться на прийом сьогодні</h3>
-            <p data-edit="cta-text">Зателефонуйте нам — адміністратор підбере зручний час.</p>
-            <a class="btn" href="tel:+380000000000" data-edit="cta-btn" data-tel data-phone-popup>Зателефонувати</a>
-          </div>
-        </div>
+    <!-- Контакти -->
+    <section class="contacts" id="contacts">
+      <div class="wrap">
+        <h2 data-edit="contacts-title" data-split>Контакти</h2>
+        <dl class="rows">
+          <div class="row"><dt>Телефон</dt><dd><a href="tel:+380000000000" data-edit="phone" data-tel>+38 (000) 000-00-00</a></dd></div>
+          <div class="row"><dt>Адреса</dt><dd data-edit="address">м. Місто, вул. Центральна, 1</dd></div>
+          <div class="row"><dt>Графік роботи</dt><dd data-edit="hours">Пн–Пт: 08:00 – 20:00<br>Сб–Нд: 09:00 – 15:00</dd></div>
+          <div class="row"><dt>Email</dt><dd><a href="mailto:info@example.com" data-edit="email" data-mail>info@example.com</a></dd></div>
+        </dl>
       </div>
     </section>
 
+    <!-- Запис: зелене тло розкривається на весь екран -->
+    <section class="cta">
+      <div class="cta__panel" aria-hidden="true"><i class="cta__plus"></i></div>
+      <div class="cta__card">
+        <h2 data-edit="cta-title">Запишіться на прийом сьогодні</h2>
+        <p data-edit="cta-text">Зателефонуйте нам — адміністратор підбере зручний час.</p>
+        <a class="btn btn--white" href="tel:+380000000000" data-edit="cta-btn" data-tel data-phone-popup>Зателефонувати</a>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
-    <div class="container footer__inner">
+    <div class="wrap footer__in">
       <span>© <span data-year>2026</span> <span data-edit="footer-name">Re Medium+ — медичний центр</span></span>
       <span data-edit="footer-note">Є протипоказання. Проконсультуйтеся з лікарем.</span>
     </div>
   </footer>
 
-  <script src="js/edit.js"></script>
+  <script src="js/edit.js?v=2"></script>
+  <script src="js/app.js?v=2"></script>
 </body>
 </html>

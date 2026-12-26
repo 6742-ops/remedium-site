@@ -1,22 +1,39 @@
 /* =========================================================
    Re Medium+ — режим редагування
-   Відкрийте сайт з #edit у кінці адреси (наприклад index.html#edit),
-   клацніть по будь-якому тексту з пунктирною рамкою і змінюйте його.
+   Працює лише коли сторінку відкрито з вашого комп'ютера: відкрийте
+   index.html, натисніть «Редагувати», змініть тексти і завантажте HTML.
+   На сайті в інтернеті цей файл нічого не робить.
    ========================================================= */
 (function () {
   "use strict";
+  if (!document.documentElement.classList.contains("local")) return;
 
   var STORAGE_KEY = "remedium-site-edits";
   var fields = function () { return document.querySelectorAll("[data-edit]"); };
 
-  // Поточний рік у підвалі
-  document.querySelectorAll("[data-year]").forEach(function (el) {
-    el.textContent = new Date().getFullYear();
-  });
+  // Зберігається лише текст і переноси рядків, ніякого HTML
+  function getText(el) {
+    var out = "";
+    (function walk(n) {
+      n.childNodes.forEach(function (c) {
+        if (c.nodeType === 3) out += c.data;
+        else if (c.nodeName === "BR") out += "\n";
+        else walk(c);
+      });
+    })(el);
+    return out.trim();
+  }
+  function setText(el, text) {
+    el.textContent = "";
+    text.split("\n").forEach(function (line, i) {
+      if (i) el.appendChild(document.createElement("br"));
+      el.appendChild(document.createTextNode(line));
+    });
+  }
 
   // Телефон / email: посилання оновлюються з тексту
   function syncLinks() {
-    document.querySelectorAll("[data-edit][data-tel]").forEach(function (a) {
+    document.querySelectorAll("[data-tel]").forEach(function (a) {
       var digits = a.textContent.replace(/[^\d+]/g, "");
       // кнопки з текстом без номера (напр. "Зателефонувати") беруть номер з поля "phone"
       if (digits.replace(/\D/g, "").length < 7) {
@@ -44,95 +61,25 @@
       var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
       fields().forEach(function (el) {
         var key = el.getAttribute("data-edit");
-        if (Object.prototype.hasOwnProperty.call(saved, key)) el.innerHTML = saved[key];
+        if (Object.prototype.hasOwnProperty.call(saved, key)) setText(el, String(saved[key]));
       });
     } catch (e) { /* ігноруємо пошкоджені дані */ }
     syncLinks();
   }
 
   loadSaved();
-  setupPhonePopup();
 
-  // Плашка з номером для кнопок з атрибутом data-phone-popup
-  function setupPhonePopup() {
-    var pop = document.createElement("div");
-    pop.className = "phone-pop";
-    pop.setAttribute("data-runtime", "");
-    pop.setAttribute("hidden", "");
-    pop.innerHTML =
-      '<div class="phone-pop__box" role="dialog" aria-modal="true" aria-labelledby="phone-pop-title">' +
-      '<button type="button" class="phone-pop__close" aria-label="Закрити">×</button>' +
-      '<p class="eyebrow">Запис на прийом</p>' +
-      '<h3 id="phone-pop-title">Зателефонуйте нам</h3>' +
-      '<p class="phone-pop__note">Адміністратор підбере для вас зручний час.</p>' +
-      '<a class="phone-pop__number" href="#"></a>' +
-      '<p class="phone-pop__hours"></p>' +
-      '<div class="phone-pop__actions">' +
-      '<a class="btn" data-pop-call href="#">Зателефонувати</a>' +
-      '<button type="button" class="btn btn--ghost" data-pop-copy>Скопіювати номер</button>' +
-      '</div></div>';
-    document.body.appendChild(pop);
-
-    var numberEl = pop.querySelector(".phone-pop__number");
-    var callBtn = pop.querySelector("[data-pop-call]");
-    var copyBtn = pop.querySelector("[data-pop-copy]");
-    var hoursEl = pop.querySelector(".phone-pop__hours");
-    var lastFocus = null;
-
-    function open() {
-      var phone = document.querySelector('[data-edit="phone"]');
-      var hours = document.querySelector('[data-edit="hours"]');
-      var text = phone ? phone.textContent.trim() : "";
-      var href = "tel:" + text.replace(/[^\d+]/g, "");
-      numberEl.textContent = text;
-      numberEl.setAttribute("href", href);
-      callBtn.setAttribute("href", href);
-      hoursEl.innerHTML = hours ? hours.innerHTML : "";
-      copyBtn.textContent = "Скопіювати номер";
-      lastFocus = document.activeElement;
-      pop.removeAttribute("hidden");
-      document.body.classList.add("pop-open");
-      copyBtn.focus();
-    }
-    function close() {
-      pop.setAttribute("hidden", "");
-      document.body.classList.remove("pop-open");
-      if (lastFocus && lastFocus.focus) lastFocus.focus();
-    }
-
-    document.addEventListener("click", function (e) {
-      var trigger = e.target.closest && e.target.closest("[data-phone-popup]");
-      if (!trigger || document.body.classList.contains("is-editing")) return;
-      e.preventDefault();
-      open();
-    });
-    pop.addEventListener("click", function (e) {
-      if (e.target === pop || e.target.closest(".phone-pop__close")) close();
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && !pop.hasAttribute("hidden")) close();
-    });
-    copyBtn.addEventListener("click", function () {
-      var text = numberEl.textContent;
-      var done = function () { copyBtn.textContent = "Скопійовано ✓"; };
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(done, fallback);
-      } else { fallback(); }
-      function fallback() {
-        var ta = document.createElement("textarea");
-        ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-        document.body.appendChild(ta); ta.select();
-        try { document.execCommand("copy"); done(); } catch (err) { /* ні */ }
-        ta.remove();
-      }
-    });
+  if (/(^|[#?&])edit\b/.test(location.hash + location.search)) startEditing();
+  else {
+    var openBtn = document.createElement("button");
+    openBtn.type = "button";
+    openBtn.className = "edit-open";
+    openBtn.setAttribute("data-editor-ui", "");
+    openBtn.textContent = "✎ Редагувати";
+    openBtn.addEventListener("click", function () { location.hash = "edit"; });
+    document.body.appendChild(openBtn);
   }
-
-  var wantsEdit = /(^|[#?&])edit\b/.test(location.hash + location.search);
-  if (wantsEdit) startEditing();
-  window.addEventListener("hashchange", function () {
-    if (location.hash === "#edit" && !document.body.classList.contains("is-editing")) startEditing();
-  });
+  window.addEventListener("hashchange", function () { if (location.hash === "#edit") location.reload(); });
 
   function startEditing() {
     var dirty = false;
@@ -178,7 +125,7 @@
 
       if (act === "save") {
         var data = {};
-        fields().forEach(function (el) { data[el.getAttribute("data-edit")] = el.innerHTML.trim(); });
+        fields().forEach(function (el) { data[el.getAttribute("data-edit")] = getText(el); });
         localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
         syncLinks();
         dirty = false;
@@ -235,6 +182,7 @@
       n.removeAttribute("contenteditable");
       n.removeAttribute("spellcheck");
     });
+    clone.removeAttribute("class");
     var body = clone.querySelector("body");
     body.classList.remove("is-editing", "pop-open");
     if (!body.getAttribute("class")) body.removeAttribute("class");
